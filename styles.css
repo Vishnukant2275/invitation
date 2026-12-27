@@ -1,10 +1,6 @@
 /* =========================================================
    VISHNU ❤️ SIMRAN — WEDDING INVITATION
-   styles.css — All CSS in ONE file
-   - Location button shake
-   - Improved scroll-down pill
-   - Map icon fix
-   - Ram full image + Mati image + Shukla line
+   styles.css — All CSS in ONE file - FIXED
    ========================================================= */
 *,
 *::before,
@@ -190,12 +186,48 @@ button { font-family: inherit; }
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--ink); }
 
-/* GANESH HEADER */
-.shree-ganesh-top { display: flex; flex-direction: column; align-items: center; margin-bottom: 10px; padding: 6px 0; }
-.shree-ganesh-top .ganesh-icon { width: clamp(68px, 18vw, 86px); height: clamp(68px, 18vw, 86px); margin-bottom: 8px; filter: drop-shadow(0 8px 18px rgba(212, 175, 55, 0.5)); animation: gentleGlow 3s ease-in-out infinite; }
+/* GANESH HEADER - FIXED OVERLAP */
+.shree-ganesh-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 10px;
+  padding: 6px 0 0;
+  overflow: visible;
+}
+.shree-ganesh-top .ganesh-icon {
+  width: clamp(160px, 48vw, 220px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+  margin-bottom: 10px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 10px 22px rgba(212, 175, 55, 0.55));
+  animation: gentleGlow 3s ease-in-out infinite;
+}
+.shree-ganesh-top .ganesh-icon img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  display: block;
+}
 @keyframes gentleGlow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-.shree-ganesh-top .ganesh-icon img { width: 100%; height: 100%; object-fit: contain; }
-.shree-ganesh-top .mantra { font-family: var(--font-display); font-size: clamp(0.88rem, 3.6vw, 1rem); color: var(--muted); text-align: center; font-style: italic; line-height: 1.5; }
+.shree-ganesh-top .mantra {
+  font-family: var(--font-display);
+  font-size: clamp(0.88rem, 3.6vw, 1rem);
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
+  line-height: 1.5;
+  position: relative;
+  z-index: 2;
+  background: transparent;
+}
 .shree-ganesh-top .mantra span { display: block; font-size: clamp(0.66rem, 2.8vw, 0.76rem); letter-spacing: 2.2px; color: #a5835e; margin-top: 3px; font-style: normal; text-transform: uppercase; }
 
 /* COUPLE NAMES */
@@ -210,7 +242,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
 @keyframes goldShimmer { to { background-position: 200% center; } }
 .couple-names .amp { font-family: var(--font-display); font-size: clamp(1.5rem, 7vw, 2rem); color: var(--gold); font-style: italic; line-height: 1; margin: -2px 0; }
 
-/* Shukla Pariwar line */
 .shukla-line {
   text-align: center;
   font-family: "Tiro Devanagari Hindi", serif;
@@ -227,7 +258,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
   padding-bottom: clamp(12px, 4vw, 16px); border-bottom: 1px solid rgba(212, 175, 55, 0.4); font-weight: 600;
 }
 
-/* EVENTS — background-image cards */
+/* EVENTS */
 .events-grid { display: flex; flex-direction: column; gap: clamp(14px, 3.8vw, 18px); margin-bottom: clamp(20px, 5.5vw, 26px); }
 .event-card {
   position: relative; overflow: hidden; border-radius: clamp(18px, 5vw, var(--radius-md));
@@ -246,14 +277,12 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
 .event-card:hover { border-color: var(--gold); box-shadow: 0 14px 28px -12px rgba(212, 175, 55, 0.32); transform: translateY(-2px); }
 .event-content { position: relative; z-index: 2; padding: clamp(16px, 4.5vw, 22px) clamp(16px, 4.5vw, 24px); display: flex; flex-direction: column; gap: clamp(10px, 3vw, 14px); }
 
-/* ===== ALL CARDS - BACKGROUND IMAGES ===== */
 .event-card.ram-card::before { background-image: url("ram.png"); }
 .event-card.tilak-card::before { background-image: url("tilak.png"); }
 .event-card.mati-card::before { background-image: url("mati.png"); }
 .event-card.haldi-card::before { background-image: url("haldi.png"); }
 .event-card.wedding-card::before { background-image: url("varmala.png"); }
 
-/* Ram Lala - FULL IMAGE, NO CROP */
 .event-card.ram-card { min-height: 320px; }
 .event-card.ram-card::before {
   background-size: contain !important;
@@ -266,7 +295,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
 }
 .event-card.ram-card .event-content { padding-top: 210px; }
 
-/* Hindi title inside card */
 .hindi-title {
   font-family: "Tiro Devanagari Hindi", serif !important;
   font-size: clamp(1.25rem, 5.2vw, 1.5rem) !important;
@@ -283,7 +311,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
   padding: 11px 16px; min-height: 45px; border-radius: 40px; border: 1px solid var(--gold-soft); transition: transform 0.2s, box-shadow 0.2s;
 }
 
-/* LOCATION BUTTON - SHAKING ANIMATION */
 .event-link {
   position: relative;
   overflow: hidden;
@@ -316,7 +343,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
 .event-link:active, .reminder-btn:active { transform: scale(0.96); }
 .reminder-btn:disabled { cursor: default; opacity: 0.95; }
 
-/* RSVP */
 .rsvp-btn {
   display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px;
   padding: clamp(15px, 4.5vw, 19px) 24px; margin-bottom: 14px;
@@ -327,7 +353,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
 .rsvp-btn:active { transform: scale(0.97); }
 .music-note { text-align: center; font-size: clamp(0.74rem, 3vw, 0.82rem); color: var(--muted); margin-top: 8px; font-style: italic; line-height: 1.5; }
 
-/* MINI COUNTDOWN */
 .mini-countdown {
   display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
   background: linear-gradient(145deg, rgba(255, 246, 222, 0.98), rgba(250, 238, 224, 0.75));
@@ -338,7 +363,6 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 600; color: var(--in
 .mini-item span { font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(1rem, 4.5vw, 1.3rem); line-height: 1.1; color: #3e2c1b; font-variant-numeric: tabular-nums; }
 .mini-item small { font-size: 0.58rem; letter-spacing: 0.7px; text-transform: uppercase; color: #b2957a; font-weight: 600; margin-top: 2px; }
 
-/* ===== SCROLL DOWN HINT ===== */
 .scroll-hint {
   position: fixed;
   left: 50%;
@@ -437,4 +461,5 @@ body.card-opened .scroll-hint.hide {
 @media (max-width: 380px) {
   body { padding: 12px; }
   .invitation { padding: 21px 13px 27px; border-radius: 27px; }
-  .event-link, .reminder-btn { padding: 10px 12px; font-size:
+  .event-link, .reminder-btn { padding: 10px 12px; font-size: 0.78rem; }
+  .shree-ganesh-top .ganesh-icon {
